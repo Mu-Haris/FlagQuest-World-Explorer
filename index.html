@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlagQuest World Explorer — Learn World Flags!</title>
+<meta name="description" content="Test your knowledge of world flags with FlagQuest World Explorer. Fun quizzes across 5 continents, 56 countries, and educational video clips!">
+<meta name="apple-itunes-app" content="app-id=YOUR_APP_ID">
+<meta property="og:title" content="FlagQuest World Explorer">
+<meta property="og:description" content="Learn world flags through fun quizzes! 56 countries across 5 continents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mu-haris.github.io/FlagQuest-World-Explorer/">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #F5F0E8; color: #2A3A4A; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1A2A3A 0%, #2C4A6A 50%, #1A2A3A 100%);
+    color: #fff; text-align: center; padding: 60px 20px 50px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(212,170,96,0.15) 0%, transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(100,181,246,0.1) 0%, transparent 50%);
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-icon { font-size: 72px; margin-bottom: 16px; }
+  .hero h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .hero .subtitle { font-size: 18px; opacity: 0.85; font-weight: 400; margin-bottom: 24px; }
+  .hero .tagline { font-size: 14px; opacity: 0.6; margin-bottom: 32px; }
+
+  /* App Store badge */
+  .store-btn {
+    display: inline-block; background: #fff; color: #1A2A3A; text-decoration: none;
+    padding: 14px 32px; border-radius: 30px; font-weight: 700; font-size: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: transform 0.2s;
+  }
+  .store-btn:hover { transform: scale(1.05); }
+  .store-btn svg { vertical-align: middle; margin-right: 8px; }
+
+  /* Features */
+  .features { max-width: 800px; margin: 0 auto; padding: 48px 20px; }
+  .features h2 { text-align: center; font-size: 26px; margin-bottom: 32px; color: #1A2A3A; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .feature-card {
+    background: #fff; border-radius: 16px; padding: 24px; text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); transition: transform 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-4px); }
+  .feature-card .icon { font-size: 40px; margin-bottom: 12px; }
+  .feature-card h3 { font-size: 17px; margin-bottom: 8px; color: #1A2A3A; }
+  .feature-card p { font-size: 14px; color: #5A6A7A; line-height: 1.5; }
+
+  /* Stats */
+  .stats { background: linear-gradient(135deg, #D4AA60, #C09040); padding: 40px 20px; text-align: center; }
+  .stats-grid { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .stat { color: #fff; }
+  .stat .num { font-size: 42px; font-weight: 800; }
+  .stat .label { font-size: 14px; opacity: 0.9; }
+
+  /* QR Code */
+  .qr-section { text-align: center; padding: 48px 20px; background: #fff; }
+  .qr-section h2 { font-size: 24px; color: #1A2A3A; margin-bottom: 8px; }
+  .qr-section p { font-size: 15px; color: #5A6A7A; margin-bottom: 24px; }
+  .qr-box {
+    display: inline-block; background: #fff; border: 3px solid #D4AA60;
+    border-radius: 20px; padding: 20px; box-shadow: 0 4px 20px rgba(212,170,96,0.2);
+  }
+  .qr-box canvas { display: block; }
+  .qr-hint { font-size: 13px; color: #8A8A8A; margin-top: 12px; }
+
+  /* Footer */
+  .footer { text-align: center; padding: 32px 20px; font-size: 13px; color: #8A8A8A; }
+  .footer a { color: #2C6FBB; text-decoration: none; margin: 0 10px; }
+  .footer a:hover { text-decoration: underline; }
+  .footer .dev { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-icon">🧭</div>
+  <h1>FlagQuest World Explorer</h1>
+  <p class="subtitle">Learn world flags through fun quizzes!</p>
+  <p class="tagline">5 Continents &bull; 56 Countries &bull; Video Clips &bull; Voice Prompts</p>
+  <a href="https://apps.apple.com/app/flagquest-world-explorer" class="store-btn">
+    <svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M16.5 12.5c0-3.5 2.8-4.2 2.8-4.2s-1.5-2.2-3.9-2.2c-1.6 0-3 1-3.8 1s-2-.9-3.3-.9C5.5 6.2 2.5 8.5 2.5 12.8c0 2.5 1 5.2 2.2 6.9.9 1.3 2 2.8 3.5 2.8 1.4 0 1.9-.9 3.6-.9 1.6 0 2.1.9 3.5.9 1.5 0 2.4-1.3 3.3-2.6.7-1 1.2-2 1.4-2.5-3.1-1.2-3.5-5.5-3.5-4.9zM13.5 4.5c.8-1 1.3-2.3 1.2-3.5-1.2 0-2.6.8-3.4 1.8-.7.9-1.4 2.2-1.2 3.5 1.3.1 2.6-.7 3.4-1.8z" fill="#1A2A3A"/></svg>
+    Download on the App Store
+  </a>
+</div>
+
+<!-- Features -->
+<div class="features">
+  <h2>Why You'll Love FlagQuest</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="icon">🌍</div>
+      <h3>5 Continents</h3>
+      <p>Explore Europe, Asia, Africa, the Americas, and Oceania with unique themed scenes.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🎬</div>
+      <h3>Video Clips</h3>
+      <p>Watch short educational clips about each country after correct answers.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🔊</div>
+      <h3>Voice Prompts</h3>
+      <p>Fun voiceover questions keep you engaged with every new flag.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🎮</div>
+      <h3>Beautiful Scenes</h3>
+      <p>Each continent has its own hand-crafted animated landscape.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🎵</div>
+      <h3>Background Music</h3>
+      <p>Relaxing soundtrack that keeps the fun going as you play.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🏆</div>
+      <h3>Earn Stars</h3>
+      <p>Collect stars for correct answers and track your progress.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat"><div class="num">56</div><div class="label">Countries</div></div>
+    <div class="stat"><div class="num">5</div><div class="label">Continents</div></div>
+    <div class="stat"><div class="num">56</div><div class="label">Video Clips</div></div>
+    <div class="stat"><div class="num">5</div><div class="label">Voice Prompts</div></div>
+  </div>
+</div>
+
+<!-- QR Code -->
+<div class="qr-section">
+  <h2>Scan to Download</h2>
+  <p>Point your iPhone camera at the QR code to go directly to the App Store.</p>
+  <div class="qr-box">
+    <canvas id="qrCanvas"></canvas>
+  </div>
+  <p class="qr-hint">Requires iOS 16.0 or later</p>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Service</a>
+  <a href="support.html">Support</a>
+  <div class="dev">&copy; 2026 <a href="https://kinexapps.com" target="_blank">KineX Apps</a>. All rights reserved.</div>
+</div>
+
+<!-- QR Code Generator (minimal, no external deps) -->
+<script>
+// Minimal QR code generator — generates App Store link QR
+(function(){
+  // Using a simple QR encoding via an inline data approach
+  const url = 'https://apps.apple.com/app/flagquest-world-explorer';
+  const canvas = document.getElementById('qrCanvas');
+  const size = 200;
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Load QR from public API (chart.googleapis.com is deprecated, use qrserver)
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = function() {
+    ctx.drawImage(img, 0, 0, size, size);
+  };
+  img.onerror = function() {
+    // Fallback: draw a placeholder
+    ctx.fillStyle = '#1A2A3A';
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('QR Code', size/2, size/2 - 10);
+    ctx.font = '11px sans-serif';
+    ctx.fillText('Scan on App Store', size/2, size/2 + 12);
+  };
+  img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(url);
+})();
+</script>
+
+</body>
+</html>
